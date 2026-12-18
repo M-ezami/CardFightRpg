@@ -1,6 +1,5 @@
 package io.github.some_example_name.screens;
 
-import com.badlogic.gdx.Game;
 import com.badlogic.gdx.Gdx;
 import com.badlogic.gdx.ScreenAdapter;
 import com.badlogic.gdx.graphics.Color;
@@ -39,7 +38,7 @@ public class CombatScreen extends ScreenAdapter {
         this.boardView = new BoardView(game.getAssets(), gameState, viewport);
         this.bgdTexture = new Texture("background.png");
         this.stage = new Stage(viewport, batch);
-        this.gameSystems = new GameSystems();
+        this.gameSystems = new GameSystems(gameState);
 
         stage.addActor(boardView);
         stage.setDebugAll(true);

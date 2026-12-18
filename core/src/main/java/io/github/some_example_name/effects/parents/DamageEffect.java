@@ -26,7 +26,7 @@ public DamageEffect(int amount, TargetingStrategy targetingStrategy, int damageA
     }
 
     @Override
-    public void applyEffectToTarget(Targatable target, GameState state) {
+    public void applyEffectToTarget(Targatable target) {
         dealDamage(target);
     }
 

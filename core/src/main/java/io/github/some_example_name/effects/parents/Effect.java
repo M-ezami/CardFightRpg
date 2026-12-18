@@ -1,7 +1,6 @@
 package io.github.some_example_name.effects.parents;
 
 import io.github.some_example_name.data.GameState;
-import io.github.some_example_name.effects.MonsterBuff;
 import io.github.some_example_name.effects.MultipleRoundsEffect;
 import io.github.some_example_name.events.utilities.EventBus;
 import io.github.some_example_name.target.parentsOrOthers.Targatable;
@@ -14,13 +13,13 @@ public abstract class Effect {
     protected MultipleRoundsEffect multipleRoundsEffect;
     protected EventBus eventBus;
 
-    public Effect(int amount, TargetingStrategy targetingStrategy) {
-        this.targetingStrategy = targetingStrategy;
+    public Effect(int amount) {
+
         this.amount = amount;
         this.eventBus = EventBus.getInstance();
     }
-    public Effect(int amount, TargetingStrategy targetingStrategy, MultipleRoundsEffect multipleRoundsEffect) {
-        this.targetingStrategy = targetingStrategy;
+    public Effect(int amount, MultipleRoundsEffect multipleRoundsEffect) {
+
         this.amount = amount;
         this.multipleRoundsEffect = multipleRoundsEffect;
     }
@@ -47,5 +46,5 @@ public abstract class Effect {
 //        }
 //    }
 
-    public abstract void applyEffectToTarget(Targatable target, GameState state);
+    public abstract void applyEffectToTarget(Targatable target);
 }

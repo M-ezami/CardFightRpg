@@ -18,7 +18,7 @@ public abstract class MonsterBuff extends Effect {
 
 
     @Override
-    public final void applyEffectToTarget(Targatable target, GameState state) {
+    public final void applyEffectToTarget(Targatable target) {
     applyMonsterBuff((Monster) target);
 }
 

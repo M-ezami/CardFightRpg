@@ -9,16 +9,16 @@ import java.util.List;
 
 public class AllMonstersTarget implements TargetingStrategy {
 
-
     @Override
-    public List<Targatable> getTargets(GameState gameState) {
-        return List.of();
+    public List<Targatable> getPossibleTargets(GameState gameState) {
+        return new ArrayList<>(gameState.getFriendlyMonsters());
     }
 
     @Override
     public boolean isValidTarget(Targatable target) {
         return true;
     }
+
     @Override
     public boolean requiresTarget() {
         return false;

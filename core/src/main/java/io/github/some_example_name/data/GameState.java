@@ -5,6 +5,7 @@ import io.github.some_example_name.enitites.Monster;
 import io.github.some_example_name.enitites.Opponent;
 import io.github.some_example_name.enitites.Player;
 import io.github.some_example_name.events.utilities.RoundPhase;
+import io.github.some_example_name.target.parentsOrOthers.MonsterSlot;
 import io.github.some_example_name.target.parentsOrOthers.Targatable;
 
 import java.util.ArrayList;
@@ -13,17 +14,49 @@ import java.util.List;
 public class GameState {
     // if we ever decide that deck or monsters live outside of combat they should bem oved to player
 
+    private int friendlyMonstersSlotAmount = 5;
+    private int opponentsSlotAmount = 5;
+
     private final Player player;
     private final List<Opponent> opponents;
     private final List<Card> selectedCards;
+    private final List<MonsterSlot> friendlyMonsterSlots;
+    private final List<MonsterSlot> opponentMonsterSlots;
+
     private RoundPhase roundPhase = RoundPhase.SPELL_PHASE;
-    private static GameState instance;
 
     public GameState(Player player, List<Opponent> opponents) {
         this.selectedCards = new ArrayList<>();
         this.player = player;
         this.opponents = opponents;
 
+        this.friendlyMonsterSlots = new ArrayList<>();
+        this.opponentMonsterSlots = new ArrayList<>();
+        createMonsterSlots(friendlyMonsterSlots, friendlyMonstersSlotAmount);
+        createMonsterSlots(opponentMonsterSlots, opponentsSlotAmount);
+    }
+
+    public int getFriendlyMonstersSlotAmount() {
+        return friendlyMonstersSlotAmount;
+    }
+
+    public int getOpponentsSlotAmount() {
+        return opponentsSlotAmount;
+    }
+
+    public List<MonsterSlot> getOpponentMonsterSlots() {
+        return opponentMonsterSlots;
+    }
+
+    public List<MonsterSlot> getFriendlyMonsterSlots() {
+        return friendlyMonsterSlots;
+    }
+
+
+    private void createMonsterSlots(List<MonsterSlot> monsterSlots, int amount) {
+        for (int i = 0; i < amount; i++) {
+            monsterSlots.add(new MonsterSlot());
+        }
     }
 
     public RoundPhase getRoundPhase() {
@@ -38,39 +71,19 @@ public class GameState {
         return selectedCards;
     }
 
-    public List<Monster> getMonsters() {
+    public List<Monster> getFriendlyMonsters() {
         return player.getMonsters();
 
     }
 
     public void remove(Targatable targatable) {
-        if(targatable instanceof Monster) {
-            getMonsters().remove((Monster) targatable);
+        if (targatable instanceof Monster) {
+            getFriendlyMonsters().remove((Monster) targatable);
         }
-        if(targatable instanceof Opponent) {
+        if (targatable instanceof Opponent) {
             opponents.remove((Opponent) targatable);
         }
     }
-
-    public static void start() {
-        if (instance != null) {
-            throw new IllegalStateException("GameState is already active");
-        }
-
-    }
-
-    public static GameState get() {
-        if (instance == null) {
-            throw new IllegalStateException("GameState has not been started");
-        }
-
-        return instance;
-    }
-
-    public static void end() {
-        instance = null;
-    }
-
 
     public Player getPlayer() {
         return player;
@@ -89,11 +102,11 @@ public class GameState {
         return player.getCards().getHand();
     }
 
-    public List<Card> getTempSpellFieldCards(){
+    public List<Card> getTempSpellFieldCards() {
         return player.getCards().getTempFieldSpellCards();
     }
 
-    public List<Card> getTempMonsterFieldSpellCards(){
+    public List<Card> getTempMonsterFieldSpellCards() {
         return player.getCards().getTempFieldMonsterSpellCards();
     }
 

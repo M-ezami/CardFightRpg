@@ -13,10 +13,7 @@ import io.github.some_example_name.data.GameState;
 import io.github.some_example_name.enitites.EasyEnemy;
 import io.github.some_example_name.enitites.Opponent;
 import io.github.some_example_name.enitites.Player;
-import io.github.some_example_name.inputs.GameInput;
 
-import io.github.some_example_name.systems.GameSystems;
-import io.github.some_example_name.ui.AnimationDirector;
 import io.github.some_example_name.ui.Assets;
 
 import java.util.ArrayList;
@@ -44,7 +41,7 @@ public class GameScreen extends ScreenAdapter {
     }
 
     private void createOpponents() {
-        opponents.add(new EasyEnemy(game.getAssets()));
+
     }
 
     private void startCombat() {

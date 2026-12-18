@@ -20,10 +20,11 @@ public class GameInput {
     private final Map<Class<? extends Actor>, Controller<? extends Actor>> controllers =
         new HashMap<>();
 
-    public GameInput(Stage stage, GameSystems gameSystems, BoardView boardView) {
-        controllers.put(CardView.class, new CardController(gameSystems.getCardSystem(), boardView));
-        controllers.put(MonsterView.class, new MonsterController());
 
+    public GameInput(Stage stage, GameSystems gameSystems, BoardView boardView) {
+
+        controllers.put(CardView.class, new CardController(gameSystems.getCardSystem(), gameSystems.getTargetingSystem(), boardView));
+        controllers.put(MonsterView.class, new MonsterController());
         stage.addListener(new InputListener() {
 
             @Override
@@ -35,11 +36,11 @@ public class GameInput {
                 int button
             ) {
                 Actor actor = event.getTarget().getParent();
-                if(actor == null) return false;
+
+                if (actor == null) return false;
                 Controller controller = controllers.get(actor.getClass());
 
                 System.out.println("touch down was pressed on " + actor.getClass());
-
 
 
                 if (controller != null) {
@@ -49,12 +50,17 @@ public class GameInput {
 
                 return true;
             }
+
             @Override
             public void touchDragged(InputEvent event, float x, float y, int pointer) {
                 Actor actor = event.getTarget().getParent();
-                actor.setPosition(x, y);
-            }
+                if (actor == null) return;
+                Controller controller = controllers.get(actor.getClass());
 
+                if (controller != null) {
+                    controller.touchDragged(actor, x, y);
+                }
+            }
 
 
             @Override
@@ -66,7 +72,7 @@ public class GameInput {
                 int button
             ) {
                 Actor actor = event.getTarget().getParent();
-
+                if (actor == null) return;
                 Controller controller = controllers.get(actor.getClass());
 
                 if (controller != null) {
@@ -75,7 +81,5 @@ public class GameInput {
             }
         });
     }
-
-
 
 }

@@ -1,7 +1,6 @@
 package io.github.some_example_name.cards.cardRelated.parents;
 
 import io.github.some_example_name.cards.cardRelated.CardType;
-import io.github.some_example_name.data.GameState;
 import io.github.some_example_name.effects.parents.Effect;
 import io.github.some_example_name.target.parentsOrOthers.Targatable;
 import io.github.some_example_name.target.parentsOrOthers.TargetingStrategy;
@@ -50,9 +49,14 @@ public abstract class SpellCard extends AbstractCard {
     }
 
 
+    public void applyEffects(Targatable target) {
+        for (Effect effect : effects) {
+            effect.applyEffectToTarget(target);
+        }
+    }
 
-
-    public List<TargetingStrategy> getTargetingStrategies() {
+    //move awaay from list
+    public TargetingStrategy getTargetingStrategy() {
         List<TargetingStrategy> targetingStrategies = new ArrayList<>();
         for (Effect effect : effects) {
             targetingStrategies.add(effect.getTargetingStrategy());

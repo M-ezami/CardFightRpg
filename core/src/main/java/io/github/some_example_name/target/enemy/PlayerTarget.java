@@ -9,13 +9,11 @@ import java.util.List;
 
 public class PlayerTarget implements TargetingStrategy {
 
+
     @Override
-    public List<Targatable> getTargets(
-        GameState state) {
-        return List.of(state.getPlayer());
+    public List<Targatable> getPossibleTargets(GameState gameState) {
+        return List.of();
     }
-
-
 
     @Override
     public boolean isValidTarget(Targatable target) {

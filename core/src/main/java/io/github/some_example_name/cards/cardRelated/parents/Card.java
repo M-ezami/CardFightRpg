@@ -1,7 +1,6 @@
 package io.github.some_example_name.cards.cardRelated.parents;
 
 import io.github.some_example_name.cards.cardRelated.CardType;
-import io.github.some_example_name.target.parentsOrOthers.Targatable;
 
 public interface Card {
 

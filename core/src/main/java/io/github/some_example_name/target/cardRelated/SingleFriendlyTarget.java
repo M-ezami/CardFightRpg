@@ -7,10 +7,10 @@ import io.github.some_example_name.target.parentsOrOthers.Targatable;
 
 import java.util.List;
 
-public class SingleMonsterTarget extends SingleTargetStrategy {
+public class SingleFriendlyTarget extends SingleTargetStrategy {
 
     @Override
-    public List<Targatable> getTargets(GameState gameState) {
+    public List<Targatable> getPossibleTargets(GameState gameState) {
         return List.of();
     }
 
