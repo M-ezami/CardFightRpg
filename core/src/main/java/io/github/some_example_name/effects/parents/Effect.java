@@ -1,36 +1,29 @@
 package io.github.some_example_name.effects.parents;
 
-import io.github.some_example_name.data.GameState;
 import io.github.some_example_name.effects.MultipleRoundsEffect;
 import io.github.some_example_name.events.utilities.EventBus;
-import io.github.some_example_name.target.parentsOrOthers.Targatable;
-import io.github.some_example_name.target.parentsOrOthers.TargetingStrategy;
+import io.github.some_example_name.target.parentsOrOthers.Targetable;
 
 public abstract class Effect {
 
-    protected TargetingStrategy targetingStrategy;
     protected int amount;
     protected MultipleRoundsEffect multipleRoundsEffect;
     protected EventBus eventBus;
 
     public Effect(int amount) {
-
         this.amount = amount;
         this.eventBus = EventBus.getInstance();
     }
-    public Effect(int amount, MultipleRoundsEffect multipleRoundsEffect) {
 
+    public Effect(int amount, MultipleRoundsEffect multipleRoundsEffect) {
         this.amount = amount;
         this.multipleRoundsEffect = multipleRoundsEffect;
     }
 
-    public boolean isOverMultipleRounds(){
+    public boolean isOverMultipleRounds() {
         return multipleRoundsEffect != null;
     }
 
-    public TargetingStrategy getTargetingStrategy() {
-        return targetingStrategy;
-    }
 
     public abstract String getDescription();
 
@@ -46,5 +39,5 @@ public abstract class Effect {
 //        }
 //    }
 
-    public abstract void applyEffectToTarget(Targatable target);
+    public abstract void applyEffectToTarget(Targetable target);
 }

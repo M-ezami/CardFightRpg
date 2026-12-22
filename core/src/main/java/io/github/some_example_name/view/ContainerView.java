@@ -45,15 +45,7 @@ public abstract class ContainerView<M, V extends BaseView> extends BaseView {
     }
 
     @Override
-    public void act(float delta) {
-        // super first: it advances the children's actions and finishes iterating them
-        // before refresh() is allowed to touch the child list.
-        super.act(delta);
-        refresh();
-    }
-    // the way this works is refresh just keeps checking the reference of the list and if it changed we realize int his method
-    @Override
-    public void refresh() {
+    protected void onRefresh() {
         viewsByModel.keySet().retainAll(models);
 
         List<V> desired = new ArrayList<>(models.size());
@@ -61,11 +53,11 @@ public abstract class ContainerView<M, V extends BaseView> extends BaseView {
             desired.add(viewsByModel.computeIfAbsent(model, viewFactory));
         }
 
-        if (matchesChildren(desired)) return;
-
-        clearChildren();
-        for (V view : desired) {
-            add(view).spaceRight(VIEW_SPACING);
+        if (!matchesChildren(desired)) {
+            clearChildren();
+            for (V view : desired) {
+                add(view).spaceRight(VIEW_SPACING);
+            }
         }
     }
 

@@ -4,7 +4,7 @@ import io.github.some_example_name.enitites.EnemyAnimationState;
 import io.github.some_example_name.enitites.Opponent;
 import io.github.some_example_name.events.utilities.EventBus;
 
-import io.github.some_example_name.target.parentsOrOthers.Targatable;
+import io.github.some_example_name.target.parentsOrOthers.Targetable;
 
 import java.util.List;
 
@@ -18,7 +18,7 @@ public class AnimationDirector {
     }
 
     //could possibly rewrite into working for all targets
-    private void hurtOrAttack(Targatable target) {
+    private void hurtOrAttack(Targetable target) {
         if (target.isOpponent()) opponents.get(0).setAnimationState(EnemyAnimationState.HURT);
         else opponents.get(0).setAnimationState(EnemyAnimationState.ATTACK);
     }

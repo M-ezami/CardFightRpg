@@ -2,10 +2,10 @@ package io.github.some_example_name.enitites;
 
 import io.github.some_example_name.cards.cardRelated.MonsterType;
 import io.github.some_example_name.effects.parents.MonsterEffect;
-import io.github.some_example_name.target.parentsOrOthers.Targatable;
+import io.github.some_example_name.target.parentsOrOthers.Targetable;
 import io.github.some_example_name.target.parentsOrOthers.TargetingStrategy;
 
-public abstract class Monster extends Targatable implements MonsterEffect {
+public abstract class Monster extends Targetable implements MonsterEffect {
 
     protected int damage;
 

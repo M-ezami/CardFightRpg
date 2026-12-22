@@ -1,28 +1,19 @@
 package io.github.some_example_name.cards.SpellCards;
 
 import io.github.some_example_name.data.GameState;
-import io.github.some_example_name.enitites.Opponent;
-import io.github.some_example_name.target.parentsOrOthers.SingleTargetStrategy;
-import io.github.some_example_name.target.parentsOrOthers.Targatable;
+import io.github.some_example_name.target.parentsOrOthers.Targetable;
+import io.github.some_example_name.target.parentsOrOthers.TargetingStrategy;
 
-import java.util.ArrayList;
 import java.util.List;
 
-public class SingleEnemyTarget extends SingleTargetStrategy {
-
-
+public class SingleEnemyTarget implements TargetingStrategy {
     @Override
-    public List<Targatable> getPossibleTargets(GameState gameState) {
-        return new ArrayList<>(gameState.getOpponents());
+    public List<Targetable> getPossibleTargets(GameState gameState) {
+        return List.of();
     }
 
     @Override
-    public boolean isValidTarget(Targatable target) {
-        return target instanceof Opponent;
-    }
-
-    @Override
-    public boolean requiresTarget() {
+    public boolean isValidTarget(Targetable target) {
         return false;
     }
 }

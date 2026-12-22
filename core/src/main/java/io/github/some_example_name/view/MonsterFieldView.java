@@ -11,6 +11,8 @@ import java.util.List;
         //could abstract this more perhaps makes sense
         public MonsterFieldView(List<MonsterSlot> slots) {
             super(slots, MonsterSlotView::new);
+
         }
+
     }
 

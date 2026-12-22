@@ -3,6 +3,7 @@ package io.github.some_example_name.view;
 import com.badlogic.gdx.scenes.scene2d.ui.Value;
 import com.badlogic.gdx.utils.viewport.FitViewport;
 import io.github.some_example_name.data.GameState;
+import io.github.some_example_name.target.parentsOrOthers.Targetable;
 import io.github.some_example_name.ui.Assets;
 
 import java.util.ArrayList;
@@ -36,32 +37,24 @@ public class BoardView extends BaseView {
         createUI();
     }
 
+    public void highlightViews(List<Targetable> targetables) {
+        for(Targetable targetable : targetables) {
+            for(BaseView child : childrenViews) {
+                if (child instanceof TargetableView targetableView) {
+                    if (targetable.equals(((TargetableView) child).getTarget())) {
+                        targetableView.setHighlight(true);
+                    }
+                }
+            }
+        }
 
-
-//    public void highlightSwitch(List<Targatable> validTargets, boolean isHighlighted) {
-//        for (Targatable target : validTargets) {
-//            MonsterSlotView view = monsterFieldView. viewOf(target);
-//            if (view == null) {
-//                view = opponentView2.viewOf(target);
-//            }
-//            if (view != null) {
-//                view.setHighlighted(isHighlighted);
-//            }
-//        }
-//    }
-
-
+    }
 
 
     private void addExistingChildren(){
         childrenViews.add(opponentFieldView);
         childrenViews.add(monsterFieldView);
         childrenViews.add(handView);
-    }
-
-    @Override
-    public void refresh() {
-
     }
 
     @Override

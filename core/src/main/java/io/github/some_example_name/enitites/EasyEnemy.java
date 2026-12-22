@@ -17,7 +17,7 @@ public class EasyEnemy extends Opponent {
     private Animation animation;
     private EnemyAnimationState enemyAnimationState;
 
-    public EasyEnemy( Assets assets) {
+    public EasyEnemy(Assets assets) {
         super(20, 20);
         this.width = 2.5f;
         this.assets = assets;

@@ -4,14 +4,11 @@ import com.badlogic.gdx.scenes.scene2d.Actor;
 import com.badlogic.gdx.scenes.scene2d.Touchable;
 import io.github.some_example_name.cards.cardRelated.parents.Card;
 
-import io.github.some_example_name.cards.cardRelated.parents.SpellCard;
 import io.github.some_example_name.systems.CardSystem;
 import io.github.some_example_name.systems.TargetingSystem;
-import io.github.some_example_name.target.parentsOrOthers.Targatable;
-import io.github.some_example_name.utilities.ActorUtility;
+import io.github.some_example_name.target.parentsOrOthers.Targetable;
 import io.github.some_example_name.view.BoardView;
 import io.github.some_example_name.view.CardView;
-import io.github.some_example_name.view.MonsterFieldView;
 
 public class CardController implements Controller<CardView> {
 
@@ -45,9 +42,8 @@ public class CardController implements Controller<CardView> {
 
         selectedCardView = card;
         this.selectedCard = selectedCardView.getCard();
-        if (selectedCard instanceof SpellCard spellCard) {
-            boardView.highlightSwitch(targetingSystem.getValidTargets(spellCard), true);
-        }
+        // doesnt actually work
+        boardView.highlightViews(targetingSystem.getAllValidTargets(selectedCard.getTargetingStrategy()));
 
         startX = card.getX();
         startY = card.getY();
@@ -70,25 +66,20 @@ public class CardController implements Controller<CardView> {
         Actor hitActor = cardView.getStage().hit(x, y, true);
 
         cardView.setTouchable(Touchable.enabled);
-        Card card = cardView.getCard();
-        if (card != null) {
-            Targatable target  = targetingSystem.findDropTarget(hitActor);
-
-            if (target instanceof MonsterFieldView) {
-                cardSystem.trySummon(card);
+        Card selectedCard = cardView.getCard();
+        if (selectedCard != null) {
+            Targetable target = targetingSystem.findDropTarget(hitActor);
+            if (targetingSystem.targetIsCorrect(hitActor, selectedCard.getTargetingStrategy())) {
+                if (cardSystem.cardCanBePlayed(selectedCard, target)) {
+                    selectedCardView = null;
+                }
             }
 
-            if (target instanceof MonsterView monsterView) {
-                cardSystem.tryPlayOnMonster(card, monsterView.getMonster());
+            if (selectedCardView != null) {
+                selectedCardView.setPosition(startX, startY);
             }
-
-            if (target instanceof OpponentView) {
-                cardSystem.tryPlayOnOpponent(card);
-            }
-
         }
     }
-}
 
 
 //    @Override

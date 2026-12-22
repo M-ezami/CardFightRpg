@@ -11,6 +11,7 @@ import com.badlogic.gdx.graphics.g2d.freetype.FreeTypeFontGenerator;
 public class CardAssets {
 
     private TextureAtlas cardAtlas;
+    private final Texture magePortrait = new Texture("card/woodland-mage.png");
 
     private TextureRegion cardOverlay;
     private TextureRegion textBox;
@@ -65,6 +66,8 @@ public class CardAssets {
         generator.dispose();
     }
 
+    public Texture getMagePortrait() { return magePortrait; }
+
     public TextureRegion getCardOverlay() {
         return cardOverlay;
     }
@@ -83,6 +86,7 @@ public class CardAssets {
 
     public void dispose() {
         cardAtlas.dispose();
+        magePortrait.dispose();
         cardFont.dispose();
     }
 }

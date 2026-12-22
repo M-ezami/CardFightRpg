@@ -2,12 +2,14 @@ package io.github.some_example_name.systems;
 
 import com.badlogic.gdx.scenes.scene2d.Actor;
 import io.github.some_example_name.cards.cardRelated.parents.Card;
+import io.github.some_example_name.cards.cardRelated.parents.MonsterCard;
 import io.github.some_example_name.cards.cardRelated.parents.SpellCard;
 import io.github.some_example_name.data.GameState;
 import io.github.some_example_name.enitites.Monster;
+import io.github.some_example_name.target.parentsOrOthers.MonsterSlot;
+import io.github.some_example_name.target.parentsOrOthers.Targetable;
 
-import io.github.some_example_name.view.MonsterView;
-
+import java.util.ArrayList;
 import java.util.List;
 
 public class CardSystem {
@@ -19,26 +21,22 @@ public class CardSystem {
         this.targetingSystem = targetingSystem;
     }
 
-    public void validateCardPlayAttempt(Card card, Actor hitActor) {
+    public boolean cardCanBePlayed(Card card, Targetable target) {
+        List<Card> hand =  gameState.getHand();
+        if(hand.contains(card)) {
+            if(card instanceof MonsterCard monsterCard && target instanceof MonsterSlot monsterSlot){
+                monsterSlot.setMonster(monsterCard.getMonster());
+                hand.remove(card);
 
-        MonsterView monsterView = findMonsterView(hitActor);
-
-
-        if (monsterView != null) {
-            Monster monster = monsterView.getMonster();
-            if (card instanceof SpellCard spellCard && spellRequiresTargeting(spellCard)) {
-                if (monster.isOpponent()) {
-                    validateSingleTargetAttack(monster, spellCard);
-                } else {
-                    validateSingleTargetBuff(monster, spellCard);
-                }
+                return true;
             }
-        }
 
+        }
+       return false;
 
     }
 
-    public void targetSpellValidation()
+
 
 
     public void validateSingleTargetAttack(Monster monster, Card card) {
@@ -67,7 +65,7 @@ public class CardSystem {
 
 
 
-}
+
 
 
 

@@ -1,32 +1,27 @@
 package io.github.some_example_name.effects.parents;
 
 
-import io.github.some_example_name.data.GameState;
 import io.github.some_example_name.effects.MultipleRoundsEffect;
-import io.github.some_example_name.target.parentsOrOthers.Targatable;
+import io.github.some_example_name.target.parentsOrOthers.Targetable;
 import io.github.some_example_name.target.parentsOrOthers.TargetingStrategy;
 
 public class DamageEffect extends Effect {
 protected int damageAmount;
 
-public DamageEffect(int amount, TargetingStrategy targetingStrategy, int damageAmount) {
-        super(amount, targetingStrategy);
+public DamageEffect(int amount, int damageAmount) {
+        super(amount);
         this.damageAmount = damageAmount;
 }
 
-    public DamageEffect(int amount, TargetingStrategy targetingStrategy, int damage, MultipleRoundsEffect multipleRoundsEffect ) {
-        super(amount, targetingStrategy,multipleRoundsEffect);
-        this.damageAmount = damage;
-    }
 
 
 
-    private void dealDamage(Targatable target) {
+    private void dealDamage(Targetable target) {
         target.takeDamage(damageAmount);
     }
 
     @Override
-    public void applyEffectToTarget(Targatable target) {
+    public void applyEffectToTarget(Targetable target) {
         dealDamage(target);
     }
 

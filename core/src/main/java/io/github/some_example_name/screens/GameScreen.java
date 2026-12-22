@@ -4,9 +4,9 @@ import com.badlogic.gdx.Gdx;
 import com.badlogic.gdx.Input;
 import com.badlogic.gdx.ScreenAdapter;
 import com.badlogic.gdx.graphics.Color;
-import com.badlogic.gdx.graphics.g2d.BitmapFont;
+import com.badlogic.gdx.graphics.Texture;
 import com.badlogic.gdx.utils.ScreenUtils;
-import com.badlogic.gdx.utils.viewport.ScreenViewport;
+import com.badlogic.gdx.utils.viewport.FitViewport;
 import com.badlogic.gdx.utils.viewport.Viewport;
 import io.github.some_example_name.GdxGame;
 import io.github.some_example_name.data.GameState;
@@ -29,15 +29,15 @@ public class GameScreen extends ScreenAdapter {
     private final GdxGame game;
     private Player player;
     private final List<Opponent> opponents;
-    private final BitmapFont font;
+    private final Texture background;
     private final Viewport uiViewport;
 
 
     public GameScreen(GdxGame game, Assets assets) {
         this.game = game;
         this.opponents = new ArrayList<>();
-        this.font = assets.getButtonFont();
-        this.uiViewport = new ScreenViewport();
+        this.background = new Texture("home-screen.png");
+        this.uiViewport = new FitViewport(background.getWidth(), background.getHeight());
     }
 
     private void createOpponents() {
@@ -47,8 +47,9 @@ public class GameScreen extends ScreenAdapter {
     private void startCombat() {
         // worth reconsidering self contained combatscreen
         this.player = new Player();
-        createOpponents();
+
         GameState gameState = new GameState(player, opponents);
+        gameState.getOpponentMonsterSlots().get(0).setMonster(new EasyEnemy(game.getAssets()));
         CombatScreen combatScreen = new CombatScreen(gameState, game);
         game.setScreen(combatScreen);
 
@@ -58,17 +59,23 @@ public class GameScreen extends ScreenAdapter {
 
     @Override
     public void render(float delta) {
-        ScreenUtils.clear(Color.CLEAR);
+        ScreenUtils.clear(Color.BLACK);
 
         if (Gdx.input.isKeyJustPressed(Input.Keys.SPACE)) {
             startCombat();
+            return;
         }
         uiViewport.apply(true);
         game.getBatch().setProjectionMatrix(uiViewport.getCamera().combined);
         game.getBatch().begin();
-        font.draw(game.getBatch(), "Press SPACE to start combat", 20, uiViewport.getWorldHeight() - 20);
+        game.getBatch().draw(background, 0, 0);
 
         game.getBatch().end();
+    }
+
+    @Override
+    public void hide() {
+        background.dispose();
     }
 
     @Override

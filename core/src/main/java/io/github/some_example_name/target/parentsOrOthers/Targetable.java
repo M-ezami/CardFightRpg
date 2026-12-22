@@ -2,7 +2,8 @@ package io.github.some_example_name.target.parentsOrOthers;
 
 import io.github.some_example_name.enitites.Opponent;
 
-public abstract class Targatable {
+// problem is a monsterfieldview is also a targatble but doiesnt have health ect... but easy fix
+public abstract class Targetable {
     protected int health;
     protected int maxHealth;
     protected float x;
@@ -10,11 +11,11 @@ public abstract class Targatable {
     protected float width;
     protected float height;
 
-    public Targatable(int health, int maxHealth) {
+    public Targetable(int health, int maxHealth) {
         this.health = health;
         this.maxHealth = maxHealth;
     }
-    public Targatable(){}
+    public Targetable(){}
 
     public void setMaxHealth(int maxHealth) {
         this.maxHealth = maxHealth;

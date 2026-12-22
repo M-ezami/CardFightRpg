@@ -66,6 +66,7 @@ public class CombatScreen extends ScreenAdapter {
         batch.end();
 
         stage.act(delta);
+        boardView.refresh();
         stage.draw();
     }
 }

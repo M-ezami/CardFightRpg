@@ -10,7 +10,7 @@ import java.util.Map;
 public class MonsterAsset implements Disposable {
 
     private final Map<MonsterType, Texture> textures = new HashMap<>();
-    private final Texture mageTexture = new Texture("slime/slime-idle-0.png");
+    private final Texture opponentTexture = new Texture("slime/briar.png");
 
     private static MonsterAsset monsterAsset = new MonsterAsset();
 
@@ -26,7 +26,7 @@ public class MonsterAsset implements Disposable {
     }
 
     public void load() {
-        textures.put(MonsterType.MAGE, new Texture("slime/slime-idle-0.png"));
+        textures.put(MonsterType.MAGE, new Texture("slime/woodland-mage.png"));
     }
 
     public Texture get(MonsterType type) {
@@ -34,13 +34,16 @@ public class MonsterAsset implements Disposable {
     }
 
     public void dispose() {
+        opponentTexture.dispose();
         for (Texture t : textures.values()) {
             t.dispose();
         }
     }
 
+    public Texture getOpponentTexture() { return opponentTexture; }
+
     public Texture getCurrentTexture(){
-        return mageTexture;
+        return get(MonsterType.MAGE);
 
     }
 

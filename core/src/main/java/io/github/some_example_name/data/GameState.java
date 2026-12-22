@@ -6,7 +6,7 @@ import io.github.some_example_name.enitites.Opponent;
 import io.github.some_example_name.enitites.Player;
 import io.github.some_example_name.events.utilities.RoundPhase;
 import io.github.some_example_name.target.parentsOrOthers.MonsterSlot;
-import io.github.some_example_name.target.parentsOrOthers.Targatable;
+import io.github.some_example_name.target.parentsOrOthers.Targetable;
 
 import java.util.ArrayList;
 import java.util.List;
@@ -76,12 +76,12 @@ public class GameState {
 
     }
 
-    public void remove(Targatable targatable) {
-        if (targatable instanceof Monster) {
-            getFriendlyMonsters().remove((Monster) targatable);
+    public void remove(Targetable targetable) {
+        if (targetable instanceof Monster) {
+            getFriendlyMonsters().remove((Monster) targetable);
         }
-        if (targatable instanceof Opponent) {
-            opponents.remove((Opponent) targatable);
+        if (targetable instanceof Opponent) {
+            opponents.remove((Opponent) targetable);
         }
     }
 

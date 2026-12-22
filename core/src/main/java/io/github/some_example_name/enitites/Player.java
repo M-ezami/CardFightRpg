@@ -1,17 +1,16 @@
 package io.github.some_example_name.enitites;
 
-import io.github.some_example_name.cards.SpellCards.FireCard;
-import io.github.some_example_name.cards.SpellCards.MonsterGainDamageCard;
-import io.github.some_example_name.cards.SpellCards.SlowBurn;
+
+
 import io.github.some_example_name.cards.cardRelated.parents.Card;
 import io.github.some_example_name.data.Cards;
 import io.github.some_example_name.cards.MonsterCards.SimpleMonsterCard;
-import io.github.some_example_name.target.parentsOrOthers.Targatable;
+import io.github.some_example_name.target.parentsOrOthers.Targetable;
 
 import java.util.ArrayList;
 import java.util.List;
 
-public class Player extends Targatable {
+public class Player extends Targetable {
 
     private final Cards cards;
     private final List<Monster> monsters;
@@ -40,11 +39,12 @@ public class Player extends Targatable {
 
     private List<Card> setupPlayerDeck() {
         List<Card> playerDeck = new ArrayList<>();
-        playerDeck.add(new FireCard());
-        playerDeck.add(new SlowBurn());
-        playerDeck.add(new MonsterGainDamageCard());
         playerDeck.add(new SimpleMonsterCard());
         playerDeck.add(new SimpleMonsterCard());
+        playerDeck.add(new SimpleMonsterCard());
+        playerDeck.add(new SimpleMonsterCard());
+        playerDeck.add(new SimpleMonsterCard());
+
 
 
         return playerDeck;

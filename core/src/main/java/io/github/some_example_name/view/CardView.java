@@ -2,6 +2,8 @@ package io.github.some_example_name.view;
 
 import com.badlogic.gdx.graphics.Color;
 import com.badlogic.gdx.scenes.scene2d.ui.Label;
+import com.badlogic.gdx.scenes.scene2d.ui.Image;
+import io.github.some_example_name.cards.MonsterCards.SimpleMonsterCard;
 import com.badlogic.gdx.scenes.scene2d.utils.TextureRegionDrawable;
 import com.badlogic.gdx.utils.Align;
 import io.github.some_example_name.assets.CardAssets;
@@ -60,15 +62,12 @@ public class CardView extends BaseView {
         descriptionLabel.setWrap(true);
         descriptionLabel.setAlignment(Align.center);
 
-        add().height(IMAGE_HEIGHT).width(CARD_WIDTH).row();
+        Image portrait = card instanceof SimpleMonsterCard ? new Image(assets.getMagePortrait()) : null;
+        add(portrait).height(IMAGE_HEIGHT).width(CARD_WIDTH).row();
         add(titleLabel).width(CARD_WIDTH).height(TITLE_HEIGHT).row();
         add(descriptionLabel).width(CARD_WIDTH).height(DESC_HEIGHT);
 
         setDebug(true);
-    }
-
-    @Override
-    public void refresh() {
     }
 
     public Card getCard() {

@@ -1,7 +1,7 @@
 package io.github.some_example_name.events.event;
 
-import io.github.some_example_name.target.parentsOrOthers.Targatable;
+import io.github.some_example_name.target.parentsOrOthers.Targetable;
 
 //needs refactoring
-public record spellEffect(Targatable target) {
+public record spellEffect(Targetable target) {
 }

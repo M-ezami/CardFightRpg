@@ -5,6 +5,8 @@ import com.badlogic.gdx.graphics.Texture;
 import com.badlogic.gdx.scenes.scene2d.actions.Actions;
 import com.badlogic.gdx.scenes.scene2d.ui.Image;
 import io.github.some_example_name.enitites.Monster;
+import io.github.some_example_name.enitites.Opponent;
+import com.badlogic.gdx.utils.Scaling;
 import io.github.some_example_name.ui.MonsterAsset;
 
 public class MonsterView extends BaseView {
@@ -30,7 +32,7 @@ public class MonsterView extends BaseView {
 
     public MonsterView(Monster monster) {
         this.monsterAsset = MonsterAsset.getMonsterAsset();
-        this.texture = monsterAsset.getCurrentTexture();
+        this.texture = monster instanceof Opponent ? monsterAsset.getOpponentTexture() : monsterAsset.getCurrentTexture();
         this.monster = monster;
         createUI();
     }
@@ -38,14 +40,10 @@ public class MonsterView extends BaseView {
     @Override
     public void createUI() {
         monsterImage = new Image(texture);
+        monsterImage.setScaling(Scaling.fit);
         add(monsterImage).height(MONSTER_HEIGHT).width(MONSTER_WIDTH);
 
         setDebug(true);
-    }
-
-    @Override
-    public void refresh() {
-
     }
 
     public Monster getMonster() {

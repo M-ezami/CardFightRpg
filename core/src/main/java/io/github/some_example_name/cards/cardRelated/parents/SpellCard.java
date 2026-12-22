@@ -2,8 +2,7 @@ package io.github.some_example_name.cards.cardRelated.parents;
 
 import io.github.some_example_name.cards.cardRelated.CardType;
 import io.github.some_example_name.effects.parents.Effect;
-import io.github.some_example_name.target.parentsOrOthers.Targatable;
-import io.github.some_example_name.target.parentsOrOthers.TargetingStrategy;
+import io.github.some_example_name.target.parentsOrOthers.Targetable;
 
 import java.util.ArrayList;
 import java.util.List;
@@ -16,7 +15,7 @@ public abstract class SpellCard extends AbstractCard {
     */
 
     private final List<Effect> effects;
-    private final List<List<Targatable>> targets;
+    private final List<List<Targetable>> targets;
 
     protected SpellCard(String name, String description, int manaCost) {
         super(name, description, manaCost);
@@ -49,20 +48,13 @@ public abstract class SpellCard extends AbstractCard {
     }
 
 
-    public void applyEffects(Targatable target) {
+    public void applyEffects(Targetable target) {
         for (Effect effect : effects) {
             effect.applyEffectToTarget(target);
         }
     }
 
-    //move awaay from list
-    public TargetingStrategy getTargetingStrategy() {
-        List<TargetingStrategy> targetingStrategies = new ArrayList<>();
-        for (Effect effect : effects) {
-            targetingStrategies.add(effect.getTargetingStrategy());
-        }
-        return targetingStrategies;
-    }
+
 
 
 }

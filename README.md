@@ -30,7 +30,7 @@ Entry point: `GdxGame` → `GameScreen` (press SPACE) → `CombatScreen`.
 
 ## Entities (`enitites/`)
 
-- `Targatable` (base for anything that can take damage/be targeted) → `Monster` → `Opponent`/implicitly `Player`. Health, position, `contains()` hit-testing all implemented.
+- `Targetable` (base for anything that can take damage/be targeted) → `Monster` → `Opponent`/implicitly `Player`. Health, position, `contains()` hit-testing all implemented.
 - `Player`: fixed deck (`setupPlayerDeck()`), one starting `SimpleMonster`, mana pool (max 3). Functional as a data holder.
 - `Monster`: abstract, has damage/targeting-strategy fields and `MonsterEffect` turn hooks (`onStartTurn`, `onEndTurn`, `onAttack`, `onBeingAttacked`) — all four hooks are empty bodies, no behavior yet.
 - `Opponent`: adds AI effect selection (`getRandomEffect()` — weighted random pick from an abstract `createEffectPool()`) and rendering (`draw()`). `EasyEnemy` is the only concrete opponent.

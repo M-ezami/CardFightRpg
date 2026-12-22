@@ -22,9 +22,8 @@ public class GdxGame extends Game {
         this.eventBus = new EventBus();
         batch = new SpriteBatch();
         this.assets = new Assets();
-        this.monsterAsset = new MonsterAsset();
+        this.monsterAsset = MonsterAsset.getMonsterAsset();
         assets.load();
-        this.monsterAsset.load();
         this.setScreen(new GameScreen(this,assets));
     }
 
@@ -48,6 +47,7 @@ public class GdxGame extends Game {
 
     @Override
     public void dispose() {
+        super.dispose();
         batch.dispose();
     }
 }
